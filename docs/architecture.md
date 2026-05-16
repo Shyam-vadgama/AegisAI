@@ -313,6 +313,18 @@ All protected routes:
 
 ---
 
+## Service Ownership Map
+
+Our architecture is evolving into a security-first, trust-aware AI infrastructure platform with the following core bounded contexts:
+
+- **Gateway (`backend/app/modules/gateway/`)**: Centralised proxy to route, authenticate, and rate-limit AI runtime requests.
+- **Governance Engine (`backend/app/modules/governance/`)**: Multi-agent orchestration, permissions, workflows, and policy routing.
+- **Trust Engine (`backend/app/modules/trust_engine/`)**: Evaluates execution trust scores based on model confidence, source reliability, and security heuristics.
+- **Telemetry Pipeline (`backend/app/modules/telemetry/`)**: Ingests, queues, and streams runtime security events, latency metrics, and observability traces.
+- **Orchestration Runtime (`backend/app/modules/runtime/`)**: Isolated environment for secure, containerised tool execution and async workflows.
+- **Policy Engine (`backend/app/modules/policy_engine/`)**: Declarative policy enforcement layer for safe queries and execution restrictions.
+- **Audit Logging (`backend/app/modules/audit/`)**: Forensic semantic audit capabilities, tracing prompt histories, hallucinations, and policy violations.
+
 ## Directory structure
 
 ```
