@@ -119,10 +119,17 @@ AegisAI/
 │   │   │                    #   documents, rag_feedback, audit_log, ...)
 │   │   ├── schemas/         # Pydantic request/response schemas
 │   │   └── modules/
-│   │       ├── guard/       # LLM Guard — regex + DeBERTa classifier + sanitizer
-│   │       ├── rag/         # RAG — FAISS vector store + LangChain chain + feedback
-│   │       ├── llm/         # OpenAI-compatible LLM client
-│   │       └── badge/       # SVG compliance badge generator
+│   │       ├── audit/         # Semantic Audit Logging
+│   │       ├── badge/         # SVG compliance badge generator
+│   │       ├── gateway/       # API Gateway Service
+│   │       ├── governance/    # Multi-Agent Governance Runtime
+│   │       ├── guard/         # LLM Guard — regex + DeBERTa classifier + sanitizer
+│   │       ├── llm/           # OpenAI-compatible LLM client
+│   │       ├── policy_engine/ # Policy Enforcement Service
+│   │       ├── rag/           # RAG — FAISS vector store + LangChain chain + feedback
+│   │       ├── runtime/       # Trust-Aware AI Orchestration Runtime
+│   │       ├── telemetry/     # Telemetry & Observability Pipeline
+│   │       └── trust_engine/  # AI Trust Validation Layer
 │   ├── data/
 │   │   ├── regulatory_qa.csv        # 75-row QA dataset (EU AI Act, GDPR, ISO 42001)
 │   │   └── regulatory_docs/         # Add your regulatory PDFs here
