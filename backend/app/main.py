@@ -9,22 +9,24 @@ from contextlib import asynccontextmanager
 from typing import Dict, Any
 
 from fastapi import FastAPI
+import uuid
+
+from fastapi import Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+from structlog.contextvars import bind_contextvars
 
 from app.core.config import settings
 from app.core.database import engine, Base
+from app.core.logging import setup_logging
 from app.api.v1 import api_router, badge
 import app.models  # ensure all ORM models are imported so tables are created
 
 # -------------------------------------------------------------------
 # Logging Setup
 # -------------------------------------------------------------------
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
-)
+setup_logging()
 logger = logging.getLogger("aegisai.main")
 
 # -------------------------------------------------------------------
@@ -77,6 +79,14 @@ app = FastAPI(
 # -------------------------------------------------------------------
 # Middleware
 # -------------------------------------------------------------------
+@app.middleware("http")
+async def correlation_id_middleware(request: Request, call_next):
+    correlation_id = request.headers.get("X-Correlation-ID", str(uuid.uuid4()))
+    bind_contextvars(correlation_id=correlation_id)
+    response = await call_next(request)
+    response.headers["X-Correlation-ID"] = correlation_id
+    return response
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
