@@ -2,7 +2,6 @@
 
 import os
 import argparse
-import logging
 from typing import Dict, List, Optional
 
 import pandas as pd
@@ -12,12 +11,7 @@ from sklearn.model_selection import train_test_split
 
 from app.modules.guard import guard_config as config
 from app.modules.guard import IntentClassifier
-
-# Configure logging
-logging.basicConfig(
-    level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s"
-)
-logger = logging.getLogger(__name__)
+from app.core.logger import logger
 
 # Constants
 HF_DATASET_NAME = "xTRam1/safe-guard-prompt-injection"

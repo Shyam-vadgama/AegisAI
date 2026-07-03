@@ -1,7 +1,6 @@
 """Main application: LLM Guard orchestrator combining all defense layers."""
 
 import json
-import logging
 from datetime import datetime
 from typing import Dict, Optional
 
@@ -10,13 +9,7 @@ from .decision_engine import Decision
 from .sanitizer import SanitizationLevel
 from ..llm.llm_client import LLMClient
 from . import guard_config as config
-
-# Setup logging
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-)
-logger = logging.getLogger(__name__)
+from app.core.logger import logger
 
 
 class LLMGuard:

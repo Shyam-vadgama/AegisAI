@@ -13,14 +13,12 @@ SPDX-License-Identifier: AGPL-3.0-only
 """
 
 import time
-import logging
 from typing import Optional, Iterator
 
 from openai import OpenAI, APIError
 
 from app.core.config import settings
-
-logger = logging.getLogger(__name__)
+from app.core.logger import logger
 
 
 class LLMClient:
