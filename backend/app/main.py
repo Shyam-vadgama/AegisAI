@@ -4,28 +4,26 @@ Copyright (C) 2024 Sarthak Doshi (github.com/SdSarthak)
 SPDX-License-Identifier: AGPL-3.0-only
 """
 
-import logging
+import uuid
 from contextlib import asynccontextmanager
 from typing import Dict, Any
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
+import structlog
 
 from app.core.config import settings
 from app.core.database import engine, Base
+from app.core.logger import setup_logger
 from app.api.v1 import api_router, badge
 import app.models  # ensure all ORM models are imported so tables are created
 
 # -------------------------------------------------------------------
 # Logging Setup
 # -------------------------------------------------------------------
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(name)s - %(message)s"
-)
-logger = logging.getLogger("aegisai.main")
+logger = setup_logger(enable_json=True)
 
 # -------------------------------------------------------------------
 # Lifespan Handler
@@ -84,6 +82,29 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+@app.middleware("http")
+async def structlog_middleware(request: Request, call_next):
+    # Clear context vars for the new request
+    structlog.contextvars.clear_contextvars()
+
+    # Extract or generate correlation ID
+    correlation_id = request.headers.get("X-Correlation-ID") or str(uuid.uuid4())
+
+    # Bind to structlog context
+    structlog.contextvars.bind_contextvars(
+        correlation_id=correlation_id,
+        method=request.method,
+        path=request.url.path,
+        client_ip=request.client.host if request.client else None
+    )
+
+    response = await call_next(request)
+
+    # Optional: Inject the correlation ID back into the response headers
+    response.headers["X-Correlation-ID"] = correlation_id
+
+    return response
 
 # -------------------------------------------------------------------
 # Routing
